@@ -10,6 +10,10 @@ Bunny 空间站：一个**只读指挥台** Mini App（MiniMax Code 插件包）
 - 形态：MiniMax Code 插件包（`.minimax-plugin/plugin.json` + Mini App + MCP + Skill）
 - 运行要求：`mcode >= 3.1.20`，Node.js 18+
 
+## 介绍视频
+
+68 秒介绍片（1920×1080，9.8 MB）：[bunny-station-intro.mp4](./bunny-station-intro.mp4)。在 GitHub 页面上点开后可直接播放。
+
 ## 结构
 
 ```
