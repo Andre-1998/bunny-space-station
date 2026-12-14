@@ -29,6 +29,12 @@
   "permissions": {
     "agent": [
       "run"
+    ],
+    "session": [
+      "read"
+    ],
+    "tool": [
+      "call"
     ]
   },
   "agentConcurrency": 2,

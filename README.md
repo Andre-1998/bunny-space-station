@@ -14,20 +14,34 @@ Bunny 空间站：一个**只读指挥台** Mini App（MiniMax Code 插件包）
 
 68 秒介绍片（1920×1080，9.8 MB）：[bunny-station-intro.mp4](./bunny-station-intro.mp4)。在 GitHub 页面上点开后可直接播放。
 
+## 面板怎么把话送到 Bunny 面前
+
+面板自己什么都不干，只负责把这句话送到 Bunny 面前。能送到哪一步，看宿主给不给通道：
+
+1. **这个窗口绑着对话** → 话放进对话输入框，你自己确认后发送（首选，人一直握着发送键）。
+2. **这个窗口没绑对话**（面板开在独立窗口里就是这种，宿主会回 `target_unavailable`）→ 面板自己在本地跑一轮 Agent；Bunny 要用工具时，面板上弹一张卡片让你点头，**只放行这一次**，不改你的全局规则。
+3. **宿主连 Agent 都不给** → 把这句话原样摆出来，配一个复制按钮，你自己贴到任意对话里。
+
+面板不再把 `target_unavailable` 这种宿主错误码甩给你；任何一条路失败，给到的都是一句人话。把任务或事项「引用」到输入框也是同一套：没绑对话时改成复制，不假装放进去了。
+
 ## 结构
 
 ```
 .minimax-plugin/plugin.json     插件描述（名称、图标、示例查询）
 bunny-station.mcp.json          MCP 服务声明：记账通道 bunny-station
+catalog.json                    目录条目（中英双语）
+LICENSE                         MIT
 icon.png                        插件图标
 package.json                    指向 miniapp/miniapp.json
+README.md                       仓库说明（中文，含介绍视频）
+README.zh-CN.md                 插件完整说明（中文版）
 miniapp/
   miniapp.json                  Mini App 声明（进程运行时、/dashboard 面板）
-  client/                       前端：index.html、app.js、views.js、app.css
+  client/                       前端：index.html、app.js、ask.js、views.js、app.css
   node/                         后端：server.mjs 及 tasks / pods / facts / files 等模块
 skills/
   bunny-space-station/SKILL.md  记账通道的使用规矩（Bunny 侧）
-test/                           103 个用例，覆盖只读边界、审计链、路径逃逸、路由、同步
+test/                           114 个用例，覆盖只读边界、审计链、路径逃逸、路由、同步、静态资源
 ```
 
 ## 只读边界
